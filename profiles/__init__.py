@@ -191,7 +191,10 @@ def logout():
 @app.route("/image/<uid>", methods=["GET"])
 def image(uid):
     try:
-        return get_image(uid)
+        response = get_image(uid)
+        if isinstance(response, str):
+            return redirect(response, code=302)
+        return response
     except BadQueryError as bqe:
         return render_template("404.html", message=bqe, **app.config['DATADOG_RUM_CONFIG']), 404
 
