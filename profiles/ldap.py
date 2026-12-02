@@ -7,7 +7,6 @@ import re
 import ldap
 import requests
 from PIL import Image
-from flask import redirect
 
 from profiles import _ldap
 
@@ -414,7 +413,7 @@ def get_image(uid):
         github = account.github
         twitter = account.twitterName
     except KeyError:
-        return redirect(get_gravatar(), code=302)
+        return get_gravatar()
 
     # Return stored Image
     if image:
@@ -425,7 +424,7 @@ def get_image(uid):
     try:
         with urllib.request.urlopen(url) as gravatar:
             if gravatar.getcode() == 200:
-                return redirect(url, code=302)
+                return url
     except urllib.error.HTTPError:
         pass
 
@@ -448,7 +447,7 @@ def get_image(uid):
             pass
 
     # Fall back to default
-    return redirect(get_gravatar(), code=302)
+    return get_gravatar()
 
 
 @lru_cache(maxsize=1024)
