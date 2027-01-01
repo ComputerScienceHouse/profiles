@@ -127,7 +127,7 @@ def test_logged_in_visitor_only_receives_their_own_session(app):
 
 
 def test_image_headers_do_not_grow(app):
-    """The same bug made responses outgrow the proxy's header limit (502s)."""
+    """The same bug added a Set-Cookie per request, a likely cause of the 502s."""
     client = logged_in(app, "alice")
     sizes = {len(client.get("/image/carol").headers.getlist("Set-Cookie"))
              for _ in range(20)}
